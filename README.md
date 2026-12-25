@@ -28,3 +28,9 @@ An AI-powered customer support automation system built using n8n.
 Import `workflow/ai-whatsapp-agent.json` into your n8n instance and configure your own credentials and Google Sheets connections.
 
 **Note:** Credentials and API keys are not included in this repository.
+
+
+
+## Workflow Architecture
+
+![AI Agent Workflow](Workflow%200f%20AI%20Agent.png)
