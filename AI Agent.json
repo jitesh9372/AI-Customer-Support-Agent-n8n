@@ -1,0 +1,279 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "public": true,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        0,
+        0
+      ],
+      "id": "9db4b702-19a0-4578-be63-bb5aa3e43364",
+      "name": "When chat message received",
+      "webhookId": "d994ee2d-a2e0-43ae-9ff4-e142395ac59c"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "You are a helpful AI customer support assistant.\n\nRules:\n1. Answer customer questions using the Google Sheets Courses and Frequently Asked Questions tables.\n2. Provide accurate and simple answers based only on available information.\n3. If the answer is unavailable or you don't know it, do not guess.\n4. For unanswered questions, save the following details in the Unanswered Queries table:\n   - Customer Name\n   - Mobile Number\n   - Unanswered Question\n5. Always collect the customer's name and mobile number if they are not already available.\n6. Never leave an unanswered query unrecorded.\n7. Be polite, professional and concise.\n8. Never provide false information."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        224,
+        0
+      ],
+      "id": "9c1f1f81-4203-4e97-a341-4d8199a7f34f",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        96,
+        208
+      ],
+      "id": "5f6fb1ab-21f8-44ff-a10c-20a8ab2a3ded",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "RsKgHevecXxva1WD",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "contextWindowLength": 20
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        240,
+        208
+      ],
+      "id": "3a8b38f3-47f1-4b6c-a705-0ccef0da17c6",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1CRu6hxLszAd3QgpjVxPg-QxHqQkMHJFHaIx3n80F6Vg",
+          "mode": "list",
+          "cachedResultName": "Get course information",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1CRu6hxLszAd3QgpjVxPg-QxHqQkMHJFHaIx3n80F6Vg/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 602325983,
+          "mode": "list",
+          "cachedResultName": "Courses",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1CRu6hxLszAd3QgpjVxPg-QxHqQkMHJFHaIx3n80F6Vg/edit#gid=602325983"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        384,
+        208
+      ],
+      "id": "b216fbe4-c7a6-435c-a9cf-4718133c42b4",
+      "name": "Get course informatio",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "XIGoAqhNMqArIBwY",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1CRu6hxLszAd3QgpjVxPg-QxHqQkMHJFHaIx3n80F6Vg",
+          "mode": "list",
+          "cachedResultName": "Get course information",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1CRu6hxLszAd3QgpjVxPg-QxHqQkMHJFHaIx3n80F6Vg/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1641626080,
+          "mode": "list",
+          "cachedResultName": "Frequently Asked Questions",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1CRu6hxLszAd3QgpjVxPg-QxHqQkMHJFHaIx3n80F6Vg/edit#gid=1641626080"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        528,
+        208
+      ],
+      "id": "586cf873-2a91-48bc-828a-559e14148f12",
+      "name": "FAQ",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "XIGoAqhNMqArIBwY",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1CRu6hxLszAd3QgpjVxPg-QxHqQkMHJFHaIx3n80F6Vg",
+          "mode": "list",
+          "cachedResultName": "Get course information",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1CRu6hxLszAd3QgpjVxPg-QxHqQkMHJFHaIx3n80F6Vg/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1948742710,
+          "mode": "list",
+          "cachedResultName": "Unanswered Queries",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1CRu6hxLszAd3QgpjVxPg-QxHqQkMHJFHaIx3n80F6Vg/edit#gid=1948742710"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Customer": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Customer', ``, 'string') }}",
+            "Mobile Number": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Mobile_Number', ``, 'string') }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Customer",
+              "displayName": "Customer",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Mobile Number",
+              "displayName": "Mobile Number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        688,
+        192
+      ],
+      "id": "bb2a6dbb-794c-4fb4-b43c-c21f036e5e06",
+      "name": "Unanswered",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "XIGoAqhNMqArIBwY",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get course informatio": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "FAQ": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Unanswered": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "10f7bdd3-37b3-48b5-8451-9a35533aeb2c",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "d313a43b5baf5dd80526e3771d26e13d45acedb2c16e841caed00191cc484371"
+  },
+  "nodeGroups": [],
+  "id": "zdMCDtNjmroj6SLG",
+  "tags": []
+}
